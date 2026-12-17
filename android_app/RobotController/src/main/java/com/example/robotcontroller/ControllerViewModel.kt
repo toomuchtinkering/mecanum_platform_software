@@ -92,7 +92,7 @@ class ControllerViewModel(application: Application) : AndroidViewModel(applicati
      * This is a safety property, not an optimisation. When the operator switches
      * apps or the screen locks, a neutral frame goes out and the stream halts, so
      * a machine in motion does not carry on with the last joystick position. The
-     * firmware's 2 s data timeout is the backstop, not the first line of defence.
+     * firmware's 500 ms watchdog is the backstop, not the first line of defence.
      */
     fun setActive(active: Boolean) {
         if (this.active == active) return
@@ -133,8 +133,8 @@ class ControllerViewModel(application: Application) : AndroidViewModel(applicati
     private companion object {
         /**
          * 10 Hz, as docs/ble-protocol.md specifies. Comfortably inside the
-         * firmware's 2 s data timeout while leaving the radio idle most of
-         * the time.
+         * firmware's 500 ms watchdog while leaving the radio idle most of the
+         * time.
          */
         const val SEND_INTERVAL_MS = 100L
     }

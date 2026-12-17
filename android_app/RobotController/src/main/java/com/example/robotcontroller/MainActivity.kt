@@ -50,8 +50,7 @@ class MainActivity : ComponentActivity() {
 
     /**
      * Holds the screen awake while connected. A display timeout mid-manoeuvre
-     * would pause the joystick stream and leave the operator looking at a dark
-     * screen until the firmware's data timeout caught up.
+     * would pause the activity, which releases the controls and stops the machine.
      */
     private fun keepScreenOn(enabled: Boolean) {
         if (enabled) {

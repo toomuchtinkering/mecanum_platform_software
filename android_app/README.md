@@ -96,9 +96,9 @@ force, because it materially changes control latency.
 - **The screen is held awake while connected**, so a display timeout cannot
   pause the command stream mid-manoeuvre.
 - **Values are clamped, not passed through.** The firmware *drops* an
-  out-of-range frame and feeds its watchdog only on valid ones, so a value a
-  hair over the limit would not cost one update — it would stop the machine two
-  seconds later.
+  out-of-range frame and feeds its watchdog only on valid ones, so a stick held
+  a hair over the limit would not just lose updates — it would stop the machine
+  after 500 ms.
 
 ### Permissions
 

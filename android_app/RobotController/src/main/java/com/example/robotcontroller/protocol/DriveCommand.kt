@@ -10,10 +10,10 @@ import java.util.Locale
  * agree byte-for-byte with the firmware, and it is the cheapest part to verify.
  *
  * Values are clamped rather than rejected. The firmware *drops* a frame whose
- * fields fall outside range and feeds its data watchdog only on valid frames,
- * so letting a marginally out-of-range value through would not merely lose one
- * update -- it would stop the machine 2 s later. Clamping keeps the stream
- * valid and degrades gracefully at the limits.
+ * fields fall outside range and feeds its watchdog only on valid frames, so a
+ * stick held marginally over the limit would not merely lose updates -- it would
+ * stop the machine after 500 ms. Clamping keeps the stream valid and degrades
+ * gracefully at the limits.
  */
 data class DriveCommand(
     val speed: Float,
