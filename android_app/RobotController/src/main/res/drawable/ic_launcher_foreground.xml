@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher icon: the mecanum robot from above, rollers in an X, with the thumb stick that drives it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#ECEFF1"
+        android:pathData="M45,37 h18 a4,4 0 0 1 4,4 v26 a4,4 0 0 1 -4,4 h-18 a4,4 0 0 1 -4,-4 v-26 a4,4 0 0 1 4,-4 z" />
+    <path
+        android:fillColor="#263238"
+        android:pathData="M32.5,34 h5 a2,2 0 0 1 2,2 v13 a2,2 0 0 1 -2,2 h-5 a2,2 0 0 1 -2,-2 v-13 a2,2 0 0 1 2,-2 z" />
+    <path
+        android:strokeColor="#90A4AE"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M32.3,36 L37.7,41.4" />
+    <path
+        android:strokeColor="#90A4AE"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M32.3,40.2 L37.7,45.6" />
+    <path
+        android:strokeColor="#90A4AE"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M32.3,44.4 L37.7,49.8" />
+    <path
+        android:fillColor="#263238"
+        android:pathData="M70.5,34 h5 a2,2 0 0 1 2,2 v13 a2,2 0 0 1 -2,2 h-5 a2,2 0 0 1 -2,-2 v-13 a2,2 0 0 1 2,-2 z" />
+    <path
+        android:strokeColor="#90A4AE"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M75.7,36 L70.3,41.4" />
+    <path
+        android:strokeColor="#90A4AE"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M75.7,40.2 L70.3,45.6" />
+    <path
+        android:strokeColor="#90A4AE"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M75.7,44.4 L70.3,49.8" />
+    <path
+        android:fillColor="#263238"
+        android:pathData="M32.5,57 h5 a2,2 0 0 1 2,2 v13 a2,2 0 0 1 -2,2 h-5 a2,2 0 0 1 -2,-2 v-13 a2,2 0 0 1 2,-2 z" />
+    <path
+        android:strokeColor="#90A4AE"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M37.7,59 L32.3,64.4" />
+    <path
+        android:strokeColor="#90A4AE"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M37.7,63.2 L32.3,68.6" />
+    <path
+        android:strokeColor="#90A4AE"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M37.7,67.4 L32.3,72.8" />
+    <path
+        android:fillColor="#263238"
+        android:pathData="M70.5,57 h5 a2,2 0 0 1 2,2 v13 a2,2 0 0 1 -2,2 h-5 a2,2 0 0 1 -2,-2 v-13 a2,2 0 0 1 2,-2 z" />
+    <path
+        android:strokeColor="#90A4AE"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M70.3,59 L75.7,64.4" />
+    <path
+        android:strokeColor="#90A4AE"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M70.3,63.2 L75.7,68.6" />
+    <path
+        android:strokeColor="#90A4AE"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M70.3,67.4 L75.7,72.8" />
+    <path
+        android:strokeColor="#00796B"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M47.5,54 a6.5,6.5 0 1 0 13,0 a6.5,6.5 0 1 0 -13,0 z" />
+    <path
+        android:fillColor="#00796B"
+        android:pathData="M51.4,54 a2.6,2.6 0 1 0 5.2,0 a2.6,2.6 0 1 0 -5.2,0 z" />
+</vector>

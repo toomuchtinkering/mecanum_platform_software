@@ -1,0 +1,25 @@
+# The firmware sources are CRLF in the repository and in the working tree.
+# Marking them -text stops Git from normalising them on checkout or commit,
+# whatever core.autocrlf is set to.
+esp32c3_software/main/**   -text
+esp32c3_software/*.csv     -text
+esp32c3_software/*.ini     -text
+
+# Everything else is LF, including the Android sources and all Markdown.
+*.kt      text eol=lf
+*.kts     text eol=lf
+*.java    text eol=lf
+*.xml     text eol=lf
+*.toml    text eol=lf
+*.md      text eol=lf
+*.sh      text eol=lf
+
+# These sit after the rules above because a later pattern wins: the firmware's
+# own documents and reference sources are stored exactly as they are (some are
+# CRLF), so the blanket *.md rule must not rewrite them.
+esp32c3_software/*.md       -text
+esp32c3_software/docs/**    -text
+
+# Never touched by end-of-line handling.
+*.png     binary
+*.jar     binary

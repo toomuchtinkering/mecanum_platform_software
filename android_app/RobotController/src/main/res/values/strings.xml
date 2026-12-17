@@ -1,0 +1,7 @@
+<resources>
+    <!--
+      Only the launcher label, which the system reads from the manifest. All other
+      user-facing text lives with the composables that show it.
+    -->
+    <string name="app_name">Robot Controller</string>
+</resources>

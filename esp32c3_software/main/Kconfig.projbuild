@@ -1,0 +1,117 @@
+menu "Motion Controller Configuration"
+
+    choice MOTION_KINEMATIC_MODEL
+        prompt "Kinematic model"
+        default MOTION_KINEMATIC_MECANUM
+        help
+            Select the kinematic model for wheel speed computation.
+
+        config MOTION_KINEMATIC_CUSTOM
+            bool "Custom model (from original Arduino code)"
+            help
+                Quadrant-based direction mapping using cos(2*direction).
+                Exact reproduction of temp.ino kinematics.
+
+        config MOTION_KINEMATIC_MECANUM
+            bool "Standard Mecanum inverse kinematics"
+            help
+                Proper inverse kinematics for a rectangular Mecanum-wheel robot.
+    endchoice
+
+    config MOTION_MOTOR_RMS_CURRENT
+        int "Motor RMS current (mA)"
+        default 1200
+        range 500 1500
+        help
+            RMS current per motor phase in milliamps.
+            Lower values reduce heat, noise, and power consumption.
+            The default of 1200 mA is sufficient for most mecanum robots.
+
+    menu "Acceleration Ramp"
+
+        config MOTION_ACCEL_RAMP_ENABLE
+            bool "Enable acceleration ramps"
+            default y
+            help
+                Enable linear acceleration ramps for smooth speed transitions.
+                When disabled, speed changes are instant.
+
+        config MOTION_ACCEL_RATE
+            int "Acceleration rate (microsteps/s^2)"
+            depends on MOTION_ACCEL_RAMP_ENABLE
+            default 50000
+            range 1000 500000
+            help
+                Linear acceleration rate in microsteps per second squared.
+                Default 50000 reaches full speed (16000 microsteps/s) in ~0.32 s.
+
+    endmenu
+
+    menu "Battery monitor"
+
+        config MOTION_BATTERY_MONITOR_ENABLE
+            bool "Report pack voltage over BLE"
+            default n
+            help
+                Off by default, and it cannot be turned on with the current
+                board: ADC1 on the ESP32-C3 covers GPIO0..GPIO4 only, GPIO2..4
+                drive steppers and GPIO0/GPIO1 are taken by CAN. There is no
+                pin left for a divider.
+
+                The code is kept for an extension board that frees or provides
+                an analogue input. Enabling it without a divider fitted leaves
+                the pin floating and reports a meaningless voltage.
+
+        config MOTION_BATTERY_ADC_GPIO
+            int "Battery sense GPIO (ADC1: 0..4)"
+            depends on MOTION_BATTERY_MONITOR_ENABLE
+            range 0 4
+            default 0
+
+        config MOTION_BATTERY_DIVIDER_MILLI
+            int "Divider ratio x1000"
+            depends on MOTION_BATTERY_MONITOR_ENABLE
+            range 1000 20000
+            default 5545
+            help
+                (R_top + R_bottom) / R_bottom, multiplied by 1000 because
+                Kconfig has no float type. The default 5545 is a 100k/22k
+                pair, which puts a full 3S pack (12.6 V) at about 2.27 V
+                at the pin.
+
+    endmenu
+
+    menu "Telemetry"
+
+        config MOTION_TELEMETRY_PERIOD_MS
+            int "Telemetry notification interval (ms)"
+            range 200 60000
+            default 500
+            help
+                How often the pack voltage and per-driver status are notified
+                to a subscribed BLE client. Driver state itself is sampled by
+                the diagnostics task at 1 Hz, so notifying much faster than
+                that only repeats values.
+
+    endmenu
+
+    menu "Debug & Logging"
+
+        config MOTION_DEBUG_BLE_CONTROL
+            bool "Enable runtime log level control via BLE"
+            default y
+            help
+                Adds a BLE debug characteristic that allows changing
+                per-module log levels at runtime without reflashing.
+
+        config MOTION_DEBUG_STARTUP_LEVEL
+            int "Default log level at startup (0=NONE, 1=ERROR, 2=WARN, 3=INFO, 4=DEBUG, 5=VERBOSE)"
+            range 0 5
+            default 3
+            help
+                Sets the runtime log level for all motion controller modules
+                at startup. Can be changed at runtime via BLE if enabled.
+
+    endmenu
+
+endmenu

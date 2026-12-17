@@ -1,0 +1,19 @@
+# PlatformIO
+.pio/
+
+# ESP-IDF (when building with idf.py instead of PlatformIO)
+build/
+
+# Generated Kconfig output. sdkconfig.defaults is the source of truth
+# and is tracked; everything derived from it is not.
+sdkconfig
+sdkconfig.*
+!sdkconfig.defaults
+
+# ESP-IDF component manager
+dependencies.lock
+managed_components/
+
+# Editor / tooling
+.vscode/
+compile_commands.json

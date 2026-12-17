@@ -1,0 +1,44 @@
+# Motion Controller System - sdkconfig defaults
+# ESP32-C3, ESP-IDF v6.0
+
+# ---------- Bluetooth (NimBLE) ----------
+CONFIG_BT_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLED=y
+# CONFIG_BT_BLUEDROID_ENABLED is not set
+CONFIG_BT_NIMBLE_MAX_CONNECTIONS=1
+
+# ---------- Console: UART0 only, disable USB-JTAG to free GPIO 18/19 ----------
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+# CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG is not set
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+# CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG is not set
+
+# ---------- FreeRTOS ----------
+CONFIG_FREERTOS_HZ=1000
+
+# ---------- Task Watchdog ----------
+# Disable IDLE task WDT check: on single-core ESP32-C3, NimBLE's high-priority
+# host task (prio 21) legitimately starves the IDLE task during BLE operations.
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU0=n
+
+# ---------- Logging ----------
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+# The real knob is this choice symbol; CONFIG_LOG_MAXIMUM_LEVEL is a derived
+# int that Kconfig computes from it and silently ignores if set directly.
+CONFIG_LOG_MAXIMUM_LEVEL_VERBOSE=y
+
+# ---------- Flash size and partitions ----------
+# The board carries 4 MB; ESP-IDF defaults to 2 MB. The stock single-app table
+# pins factory at 1 MB whatever the flash size, so a custom table is needed to
+# use the rest.
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# ---------- Kconfig project options ----------
+CONFIG_MOTION_MOTOR_RMS_CURRENT=1200
+CONFIG_MOTION_KINEMATIC_MECANUM=y
+CONFIG_MOTION_ACCEL_RAMP_ENABLE=y
+CONFIG_MOTION_ACCEL_RATE=50000
+CONFIG_MOTION_DEBUG_BLE_CONTROL=y
+CONFIG_MOTION_DEBUG_STARTUP_LEVEL=3
