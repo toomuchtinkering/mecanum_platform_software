@@ -117,7 +117,7 @@ All three are percentages/degrees, not normalized 0–1 values: the firmware
 divides `speed` and `rotation` by 100 (`kinematics.c`), matching the original
 Arduino code. A packet whose values fall outside these ranges — or that
 contains `nan`/`inf` — is logged and dropped, and the motors keep their last
-valid command until the 2 s data timeout stops them.
+valid command until the ISR watchdog stops them after 500 ms.
 
 The `\n` separators are optional: `sscanf` treats whitespace in its format
 string as "any run of whitespace, including none", so `<1,50><2,90><3,0>`
@@ -192,14 +192,12 @@ BLE (NimBLE)                    Joystick App
 Three independent safety layers ensure motors stop if communication is lost:
 
 1. **BLE disconnect** — The motor task polls `ble_server_is_connected()` every 10 ms. On disconnect, motors immediately ramp to zero. The BLE disconnect event handler also sends a zero-speed command.
-2. **Data timeout** — If no joystick data arrives for 2 seconds (regardless of connection state), motors ramp to zero.
-3. **ISR watchdog** — `stepper_feed_watchdog()` is only called when new joystick data arrives. If not called within 500 ms, the hardware timer ISR itself force-zeros all motor speeds. This layer works even if the motor task is completely stalled.
+2. **Data timeout** — If no valid joystick data arrives for 2 seconds (regardless of connection state), the motor task ramps its speeds to zero. The ISR watchdog has stopped the motors by then; this layer makes them start from standstill when data returns.
+3. **ISR watchdog** — `stepper_feed_watchdog()` is only called when valid joystick data arrives. After 500 ms without it, the hardware timer ISR force-zeros all motor speeds on every tick, before it makes a step. Speeds that `accel_ramp_update()` writes in the meantime have no effect. This is the layer that stops the motors when the data stops, and it works even if the motor task is completely stalled.
 
-Layers 1 and 2 have been exercised on hardware. Layer 3 has not, and
-deliberately so: in normal operation `accel_ramp_update()` writes speeds every
-~10 ms and overwrites the ISR's force-zero long before it becomes visible, so
-the only honest test is a deliberately stalled motor task. It is a last resort
-for a dead task, not a routine path.
+Layers 1 and 2 have been exercised on hardware; layer 3 has not been tested on
+its own. To test it, lift the wheels off the floor and stop sending joystick
+data while the robot is connected and driving: the motors must stop after 500 ms.
 
 **Kinematic models:** the standard Mecanum model is the default and is checked on
 the robot: forward, reverse, sideways, diagonals, turning on the spot and

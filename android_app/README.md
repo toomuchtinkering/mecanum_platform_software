@@ -90,7 +90,7 @@ force, because it materially changes control latency.
 - **Streaming is gated on the lifecycle.** Leaving the app, locking the screen
   or taking a call releases the controls and pushes a neutral frame
   immediately, rather than leaving a moving machine running on the last
-  joystick position until the firmware's 2 s data timeout notices.
+  joystick position until the firmware's watchdog stops it after 500 ms.
 - **Releasing a stick emits neutral before the spring-back animation**, so
   letting go means stop at once, not when the knob finishes sliding home.
 - **The screen is held awake while connected**, so a display timeout cannot
